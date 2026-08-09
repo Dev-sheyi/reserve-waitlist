@@ -1,6 +1,15 @@
+import { useState } from 'react';
 import { SplitDemo } from './SplitDemo.jsx';
 
 export function Hero() {
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitted(true);
+  }
+
   return (
     <section id="top" className="relative overflow-hidden">
       <div
@@ -18,23 +27,33 @@ export function Hero() {
             Reserve watches the weeks you earn more and quietly sets a share aside — so the weeks
             you earn less, you've already got a cushion. No fixed monthly amount to fail at.
           </p>
-          <form className="flex flex-col sm:flex-row gap-3 max-w-md" id="join" onSubmit={(e) => e.preventDefault()}>
-            <label htmlFor="hero-email" className="sr-only">Email address</label>
-            <input
-              id="hero-email"
-              type="email"
-              required
-              placeholder="you@email.com"
-              className="flex-1 bg-ink-2 border border-white/10 rounded-full px-5 py-3.5 text-sm placeholder:text-muted focus:outline-none focus:border-gold"
-            />
-            <button
-              type="submit"
-              className="bg-gold text-ink font-semibold px-6 py-3.5 rounded-full hover:bg-gold-light transition-colors whitespace-nowrap"
-            >
-              Join the waitlist
-            </button>
-          </form>
-          <p className="text-xs text-muted mt-3">No spam. One email when we launch.</p>
+          {submitted ? (
+            <div id="join" className="max-w-md bg-ink-2 border border-mint/30 rounded-full px-6 py-3.5 text-sm text-mint-light" style={{ color: '#A4CDBA' }}>
+              You're on the list — we'll email {email} when early access opens.
+            </div>
+          ) : (
+            <>
+              <form className="flex flex-col sm:flex-row gap-3 max-w-md" id="join" onSubmit={handleSubmit}>
+                <label htmlFor="hero-email" className="sr-only">Email address</label>
+                <input
+                  id="hero-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@email.com"
+                  className="flex-1 bg-ink-2 border border-white/10 rounded-full px-5 py-3.5 text-sm placeholder:text-muted focus:outline-none focus:border-gold"
+                />
+                <button
+                  type="submit"
+                  className="bg-gold text-ink font-semibold px-6 py-3.5 rounded-full hover:bg-gold-light transition-colors whitespace-nowrap"
+                >
+                  Join the waitlist
+                </button>
+              </form>
+              <p className="text-xs text-muted mt-3">No spam. One email when we launch.</p>
+            </>
+          )}
         </div>
 
         <div className="flex justify-center lg:justify-end">
